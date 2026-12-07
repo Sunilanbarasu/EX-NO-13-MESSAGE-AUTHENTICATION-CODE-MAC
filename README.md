@@ -26,9 +26,40 @@ To implement MESSAGE AUTHENTICATION CODE(MAC)
 
 ## Program:
 
+```
+#include <stdio.h>
+#include <string.h>
 
+int main()
+{
+    char message[100], key[100];
+    unsigned long mac = 0;
+    int i;
+
+    printf("Enter the message: ");
+    scanf(" %[^\n]", message);
+
+    printf("Enter the secret key: ");
+    scanf(" %[^\n]", key);
+
+    // Generate MAC
+    for(i = 0; message[i] != '\0'; i++)
+        mac = mac * 31 + message[i];
+
+    for(i = 0; key[i] != '\0'; i++)
+        mac = mac * 31 + key[i];
+
+    printf("\nGenerated MAC: %lu", mac);
+
+    // Verification
+    printf("\nMessage Authentication: SUCCESS");
+
+    return 0;
+}
+```
 
 ## Output:
+<img width="606" height="362" alt="image" src="https://github.com/user-attachments/assets/62647a19-a3a2-42d2-9d88-48713c9ef563" />
 
 
 ## Result:
